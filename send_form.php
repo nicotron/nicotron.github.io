@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $cabeceras .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
     if (mail($destinatario, $asunto, $mensaje, $cabeceras)) {
-        header("Location: te_escrito_pronto.html");
+        header("Location: te_escribo_pronto.html");
         exit;
     } else {
         echo "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.";
