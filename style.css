@@ -762,11 +762,8 @@ html {
 /* 62 Desktop */
 @media (min-width: 62rem) {
   .acerca {
-    /* Propiedades de Layout / Modelo de Caja */
     display: flex;
     flex-direction: column;
-    width: var(--breakpoint-md);
-    margin: 0 auto;
   }
 }
 
@@ -786,13 +783,6 @@ html {
 @media (min-width: 62rem) {
   .work {
     align-items: center;
-  }
-}
-/* 80 Large Desktop: limitar ancho a breakpoint-lg */
-@media (min-width: 80rem) {
-  .work {
-    width: var(--breakpoint-lg);
-    margin: 0 auto;
   }
 }
 
@@ -864,9 +854,7 @@ html {
 @media (min-width: 90rem) {
   .work__header__ai {
     display: flex;
-    margin: 0 auto;
     justify-content: space-between;
-    max-width: var(--breakpoint-lg);
   }
 }
 
