@@ -98,6 +98,12 @@
   --breakpoint-xl: 90rem;     /* 1440px - Extra Large */
   --breakpoint-xxl: 120rem;   /* 1920px - HD/4K */
   --breakpoint-2xxl: 1920px;  /* 1920px - custom, beyond Bootstrap xxl */
+
+  /* Bootstrap container max-widths — aligned to our design tokens so
+     .container-lg/xl/xxl respect the same widths as our --breakpoint-* vars */
+  --bs-container-lg: var(--breakpoint-md);   /* 62rem / 992px  */
+  --bs-container-xl: var(--breakpoint-lg);   /* 80rem / 1280px */
+  --bs-container-xxl: var(--breakpoint-xl);  /* 90rem / 1440px */
 }
 
 /* 2. RESET
