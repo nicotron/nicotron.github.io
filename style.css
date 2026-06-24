@@ -881,17 +881,6 @@ html {
   padding-top: var(--spacing-sm);
 }
 
-.video-grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
-.video-item {
-  display: flex;
-  width: 100%;
-}
-
 .video__vimeo-item {
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -911,39 +900,13 @@ html {
 /* 48 Tablet */
 @media (min-width: 48rem) {
   .video-grid {
-    flex-direction: row;
-    gap: var(--spacing-md);
     padding: var(--spacing-md) 0;
-  }
-
-  .video-grid .video-item {
-    flex: 1;
-    min-width: 0;
-  }
-}
-/* 62 Desktop */
-@media (min-width: 62rem) {
-  .video-grid {
-    display: flex;
-    flex-direction: row;
-    gap: var(--spacing-md);
   }
 }
 
 
 .work-content {
-  /* Propiedades de Layout / Modelo de Caja */
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
   padding: var(--spacing-xs) 0;
-}
-/* 48 Tablet */
-@media (min-width: 48rem) {
-  .work-content {
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-  }
 }
 /* 62 Desktop */
 @media (min-width: 62rem) {
