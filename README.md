@@ -1,2 +1,3 @@
 # website
-nicotron.cl
+entrada de fecha de nacimiento  
+salida de contadores
