@@ -3,74 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de contacto y reserva de horas de docencia con Nicolás Troncoso López.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lora&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>Contacto | Nicolás Troncoso López</title>
 </head>
 <body>
-       <div class="header__container">
-        <header class="header">
-            <h1 class="header__title">Contacto</h1>
-            <button class="header__menu-toggle" aria-controls="main-menu" aria-expanded="false">
-                <span class="header__menu-line"></span>
-                <span class="header__menu-line"></span>
-                <span class="header__menu-line"></span>
-            </button>
-        </header>
-        <nav id="main-menu" class="menu">
-            <ul class="menu__list">
-                <li class="menu__item"><a href="index.html" class="menu__link">inicio</a></li>
-                <li class="menu__item"><a href="acerca.html" class="menu__link">acerca</a></li>
-                <li class="menu__item"><a href="trabajo.html" class="menu__link menu__link">trabajo</a></li>
-                <li class="menu__item"><a href="contacto.html" class="menu__link menu__link--active">contacto</a></li>
-            </ul>
-        </nav>
-    </div>
-    <main class="hero">
-        <section class="main__section">
-            <p class="paragraph__lora">Puedes contactarme mediante este formulario, selecciona los campos relacionados que
-                te interesen.
-                Si eres estudiante, no dudes y podemos hablar sobre los desafíos en tu práctica.<br><br></p>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-            <form class="contact__form" action="send_form.php" method="post" autocomplete="on" id="contactForm">
+    <header class="site-header">
+        <div class="header__container">
+            <div class="header">
+                <a href="index.html" class="header__brand">Nicolás Troncoso López</a>
+                <button class="header__menu-toggle" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                </button>
+            </div>
+            <nav id="main-menu" class="menu" aria-label="Navegación principal">
+                <ul class="menu__list">
+                    <li class="menu__item"><a href="index.html" class="menu__link">inicio</a></li>
+                    <li class="menu__item"><a href="acerca.html" class="menu__link">acerca</a></li>
+                    <li class="menu__item"><a href="trabajo.html" class="menu__link">trabajo</a></li>
+                    <li class="menu__item"><a href="contacto.html" class="menu__link menu__link--active" aria-current="page">contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-container page-container--form">
+        <header class="page-header">
+            <p class="page-header__eyebrow">Conversemos</p>
+            <h1>Contacto</h1>
+            <p class="paragraph__lora page-header__lead">
+                Puedes contactarme mediante este formulario seleccionando las áreas que te interesen. Si eres estudiante, marca la casilla correspondiente para coordinar una hora de consulta sobre tu práctica o proyecto.
+            </p>
+        </header>
+
+        <section class="main__section" aria-label="Formulario de contacto">
+            <form class="contact__form" action="mailto:nicolastroncoso@gmail.com" method="post" autocomplete="on" id="contactForm" novalidate>
                 <div class="form__section">
-                    <!-- Información personal -->
                     <fieldset>
                         <legend class="legend">Información personal</legend>
                         <div class="form__group">
                             <label for="name">Nombre</label>
-                            <input type="text" id="name" name="name" required placeholder="Nicolás Troncoso López" aria-describedby="nameMessage">
+                            <input type="text" id="name" name="name" required placeholder="Tu nombre completo" aria-describedby="nameMessage">
                             <span class="helper__text" id="nameMessage">El nombre es un campo obligatorio.</span>
-                            </div>
-                            <div class="form__group">
-                                <label for="institution">Institución</label>
-                                <input type="text" id="institution" name="institution" placeholder="Universidad, laboratorio, compañía..."
-                                aria-describedby="institutionMessage">
+                        </div>
+                        <div class="form__group">
+                            <label for="institution">Institución</label>
+                            <input type="text" id="institution" name="institution" placeholder="Universidad, laboratorio, compañía..." aria-describedby="institutionMessage">
                             <span class="helper__text" id="institutionMessage">La institución ayuda a contextualizar tu mensaje.</span>
                         </div>
                         <div class="form__group">
                             <label for="email">Correo electrónico</label>
-                            <input type="email" id="email" name="email" required placeholder="nicolastroncoso@gmail.com"
-                                aria-describedby="emailMessage">
+                            <input type="email" id="email" name="email" required placeholder="nombre@ejemplo.com" aria-describedby="emailMessage">
                             <span class="helper__text" id="emailMessage">Introduce una dirección de correo válida.</span>
                         </div>
                     </fieldset>
-                    <!-- Estudiante -->
+
                     <fieldset>
+                        <legend class="legend">Docencia</legend>
                         <div class="form__checkbox-option">
                             <input type="checkbox" id="student" name="student" value="yes">
                             <label for="student">¿Eres estudiante?</label>
                         </div>
-                        <div class="form__group" id="teaching-hour" style="display: none;">
-                            <label for="booking">Reserva una hora de docencia:</label>
+                        <div class="form__group" id="teaching-hour" style="display: none; margin-top: var(--spacing-md);">
+                            <label for="booking">Reserva una hora de docencia</label>
                             <input type="datetime-local" id="booking" name="booking" aria-describedby="bookingMessage">
                             <span class="helper__text" id="bookingMessage">Selecciona la hora de docencia.</span>
-                            </div>
-                            </fieldset>
-                    <!-- Áreas de interés -->
+                        </div>
+                    </fieldset>
+
                     <fieldset>
                         <legend class="legend">Áreas de interés</legend>
                         <div class="form__checkbox-group">
@@ -93,24 +101,36 @@
                         </div>
                         <span class="helper__text" id="interestsMessage">Selecciona al menos una opción.</span>
                     </fieldset>
-                    <!-- Mensaje -->
+
                     <fieldset>
-                        <div class="form-group">
-                            <label for="message" class="legend">Mensaje</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Escribe tu mensaje aquí..." required
-                                aria-describedby="messageMessage"></textarea>
+                        <legend class="legend">Mensaje</legend>
+                        <div class="form__group">
+                            <label for="message">Detalle</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Escribe tu mensaje aquí..." required aria-describedby="messageMessage"></textarea>
                             <span class="helper__text" id="messageMessage">Este campo es obligatorio.</span>
-                            </div>
-                        <button class="button" type="submit" id="submitButton" disabled>Enviar</button>
-                        </fieldset>
                         </div>
-                        </form>
-                        </section>
-                        </main>
+                    </fieldset>
+
+                    <button class="button" type="submit" id="submitButton" disabled>Enviar mensaje</button>
+
+                    <div id="formStatus" class="form__status" role="status" aria-live="polite" hidden></div>
+                </div>
+            </form>
+        </section>
+    </main>
 
     <footer class="footer">
-        <p class="footer__copyright">© 2011-2024</p>
+        <div class="footer__container">
+            <p class="footer__copyright">© 2011–2026 Nicolás Troncoso López</p>
+            <ul class="footer__links">
+                <li><a href="index.html" class="footer__link">Inicio</a></li>
+                <li><a href="acerca.html" class="footer__link">Acerca</a></li>
+                <li><a href="trabajo.html" class="footer__link">Trabajo</a></li>
+                <li><a href="contacto.html" class="footer__link">Contacto</a></li>
+            </ul>
+        </div>
     </footer>
+
     <script src="js/menu.js"></script>
     <script src="js/form-validation.js"></script>
 </body>

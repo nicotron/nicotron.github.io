@@ -1,59 +1,56 @@
-// Rotación de títulos con animación character-by-character
-const rotatingTitle = document.getElementById('rotating-title');
+// /js/title-rotation.js
+// Rotación de roles profesionales con soporte para prefers-reduced-motion
 
-if (rotatingTitle) {
-  const titles = [
-    'Product Designer',
-    'Creative Technologist',
-    'Computational Designer'
-  ];
+document.addEventListener("DOMContentLoaded", () => {
+    const rotatingTitle = document.getElementById("rotating-title");
+    if (!rotatingTitle) return;
 
-  let currentIndex = 0;
-  const charDuration = 250; // Duración en ms para cada carácter (0.05s por carácter = 0.5s para 10 caracteres aprox)
+    const titles = [
+        "Product Designer",
+        "Creative Technologist",
+        "Computational Designer"
+    ];
 
-  // Función para deletrear hacia atrás
-  async function deleteCharByChar() {
-    let currentText = rotatingTitle.textContent;
-    while (currentText.length > 0) {
-      currentText = currentText.slice(0, -1);
-      rotatingTitle.textContent = currentText;
-      await sleep(charDuration);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+        rotatingTitle.textContent = titles.join(" · ");
+        return;
     }
-  }
 
-  // Función para deletrear hacia adelante
-  async function appearCharByChar(text) {
-    let displayText = '';
-    for (let char of text) {
-      displayText += char;
-      rotatingTitle.textContent = displayText;
-      await sleep(charDuration);
-    }
-  }
+    let currentIndex = 0;
+    const deleteSpeed = 45;
+    const typeSpeed = 70;
+    const pauseMs = 2400;
 
-  // Función auxiliar para esperar
-  function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  // Función principal para rotar títulos
-  async function rotateTitle() {
-    // Eliminar caracteres uno a uno
-    await deleteCharByChar();
+    const deleteCharByChar = async () => {
+        let text = rotatingTitle.textContent;
+        while (text.length > 0) {
+            text = text.slice(0, -1);
+            rotatingTitle.textContent = text;
+            await sleep(deleteSpeed);
+        }
+    };
 
-    // Cambiar al siguiente título
-    currentIndex = (currentIndex + 1) % titles.length;
+    const appearCharByChar = async (text) => {
+        let displayText = "";
+        for (const char of text) {
+            displayText += char;
+            rotatingTitle.textContent = displayText;
+            await sleep(typeSpeed);
+        }
+    };
 
-    // Aparecer caracteres uno a uno
-    await appearCharByChar(titles[currentIndex]);
+    const rotateTitle = async () => {
+        await sleep(pauseMs);
+        while (true) {
+            await deleteCharByChar();
+            currentIndex = (currentIndex + 1) % titles.length;
+            await appearCharByChar(titles[currentIndex]);
+            await sleep(pauseMs);
+        }
+    };
 
-    // Esperar 2 segundos antes de iniciar la siguiente rotación
-    await sleep(2000);
-
-    // Llamar recursivamente
     rotateTitle();
-  }
-
-  // Iniciar la rotación
-  rotateTitle();
-}
+});

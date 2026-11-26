@@ -3,68 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Nicolás Troncoso López: diseño de producto digital, visualización de datos, programación creativa y docencia.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lora&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>Nicolás Troncoso López</title>
 </head>
 
 <body>
-    <div class="header__container">
-        <header class="header">
-            <h1 class="header__title">Nicolás Troncoso López</h1>
-            <button class="header__menu-toggle" aria-controls="main-menu" aria-expanded="false">
-                <span class="header__menu-line"></span>
-                <span class="header__menu-line"></span>
-                <span class="header__menu-line"></span>
-            </button>
-        </header>
-        <nav id="main-menu" class="menu">
-            <ul class="menu__list">
-                <li class="menu__item"><a href="index.html" class="menu__link menu__link--active">inicio</a></li>
-                <li class="menu__item"><a href="acerca.html" class="menu__link">acerca</a></li>
-                <li class="menu__item"><a href="trabajo.html" class="menu__link menu__link">trabajo</a></li>
-                <li class="menu__item"><a href="contacto.html" class="menu__link">contacto</a></li>
-            </ul>
-        </nav>
-    </div>
-    <main class="hero__group">
-        <section class="hero">
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-        <div class="hero__image">
-            <picture id="hero-picture">
-                <source id="hero-source-2xxl" srcset="img/home/home_2xxl.png" media="(min-width: 120rem)"> <!-- 1920px -->
-                <source id="hero-source-xxl" srcset="img/home/home_xxl.png" media="(min-width: 90rem)"> <!-- 1440px -->
-                <source id="hero-source-xl" srcset="img/home/home_xl.png" media="(min-width: 80rem)"> <!-- 1280px -->
-                <source id="hero-source-lg" srcset="img/home/home_lg.png" media="(min-width: 62rem)"> <!-- 992px -->
-                <source id="hero-source-md" srcset="img/home/home_md.png" media="(min-width: 48rem)"> <!-- 768px -->
-                <img id="hero-img" src="img/home/home_xs.png" alt="Imagen principal"> <!-- mobile -->
-            </picture>
+    <header class="site-header">
+        <div class="header__container">
+            <div class="header">
+                <h1 class="header__title">
+                    <a href="index.html" class="header__brand">Nicolás Troncoso López</a>
+                </h1>
+                <button class="header__menu-toggle" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                </button>
+            </div>
+            <nav id="main-menu" class="menu" aria-label="Navegación principal">
+                <ul class="menu__list">
+                    <li class="menu__item"><a href="index.html" class="menu__link menu__link--active" aria-current="page">inicio</a></li>
+                    <li class="menu__item"><a href="acerca.html" class="menu__link">acerca</a></li>
+                    <li class="menu__item"><a href="trabajo.html" class="menu__link">trabajo</a></li>
+                    <li class="menu__item"><a href="contacto.html" class="menu__link">contacto</a></li>
+                </ul>
+            </nav>
         </div>
-        <div class="hero__content">
-            <h2 id="hero-title" class="hero__title">Archivo Actual</h2>
-            <h2 id="hero-subtitle" class="hero__subtitle">software - docencia</h2>
-            <p id="hero-text" class="hero__text">
-                Archivos de imagen y video relacionados a la práctica de escribir código.
-            </p>
-        </div>
-        </section>
+    </header>
 
-        <div class="cta">
-            <div class="cta__slide-controls">
-                <button class="cta__slide-button" data-slide="prev" aria-label="Previous slide">←</button>
-                <span id="slide-indicator" class="cta__slide-indicator">1/3</span>
-                <button class="cta__slide-button" data-slide="next" aria-label="Next slide">→</button>
+    <main id="main-content">
+        <div class="hero__group">
+            <section class="hero" aria-label="Archivo destacado">
+                <div class="hero__image">
+                    <picture id="hero-picture">
+                        <source id="hero-source-2xxl" srcset="img/home/home_2xxl.png" media="(min-width: 120rem)">
+                        <source id="hero-source-xxl" srcset="img/home/home_xxl.png" media="(min-width: 90rem)">
+                        <source id="hero-source-xl" srcset="img/home/home_xl.png" media="(min-width: 80rem)">
+                        <source id="hero-source-lg" srcset="img/home/home_lg.png" media="(min-width: 62rem)">
+                        <source id="hero-source-md" srcset="img/home/home_md.png" media="(min-width: 48rem)">
+                        <img id="hero-img" src="img/home/home_xs.png" alt="Archivo Actual">
+                    </picture>
+                </div>
+                <div class="hero__content">
+                    <span id="hero-eyebrow" class="hero__eyebrow">01 / Archivo</span>
+                    <h2 id="hero-title" class="hero__title">Archivo Actual</h2>
+                    <p id="hero-subtitle" class="hero__subtitle">software - docencia</p>
+                    <p id="hero-text" class="hero__text">
+                        Archivos de imagen y video relacionados a la práctica de escribir código.
+                    </p>
+                    <div class="hero__actions">
+                        <a id="hero-cta" href="trabajo.html#trabajo-1" class="cta__link">Explorar trabajo →</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="cta">
+                <div class="cta__slide-controls">
+                    <div class="cta__slide-nav">
+                        <button type="button" class="cta__slide-button" data-slide="prev" aria-label="Slide anterior">← Anterior</button>
+                        <span id="slide-indicator" class="cta__slide-indicator" aria-live="polite">1 / 3</span>
+                        <button type="button" class="cta__slide-button" data-slide="next" aria-label="Slide siguiente">Siguiente →</button>
+                    </div>
+                    <div class="cta__dots" role="tablist" aria-label="Seleccionar archivo destacado">
+                        <button type="button" class="cta__dot cta__dot--active" data-slide-index="0" aria-pressed="true">01 Actual</button>
+                        <button type="button" class="cta__dot" data-slide-index="1" aria-pressed="false">02 Ontogenia</button>
+                        <button type="button" class="cta__dot" data-slide-index="2" aria-pressed="false">03 Colourdar</button>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <section class="home-highlights" aria-label="Áreas del portafolio">
+            <div class="highlights__grid">
+                <a href="trabajo.html" class="highlight-card">
+                    <div>
+                        <p class="highlight-card__label">Portafolio</p>
+                        <h2 class="highlight-card__title">Proyectos y Docencia</h2>
+                    </div>
+                    <p class="highlight-card__desc">Visualización de datos, algoritmos generativos, manufactura digital y asignaturas de programación creativa.</p>
+                    <span class="highlight-card__link">Ver archivo →</span>
+                </a>
+                <a href="acerca.html" class="highlight-card">
+                    <div>
+                        <p class="highlight-card__label">Perfil</p>
+                        <h2 class="highlight-card__title">Acerca y Trayectoria</h2>
+                    </div>
+                    <p class="highlight-card__desc">Diseño de producto digital, investigación en FabLab, Museo Interactivo Mirador, Movistar y docencia universitaria.</p>
+                    <span class="highlight-card__link">Ver trayectoria →</span>
+                </a>
+                <a href="contacto.html" class="highlight-card">
+                    <div>
+                        <p class="highlight-card__label">Colaboración</p>
+                        <h2 class="highlight-card__title">Contacto y Tutorías</h2>
+                    </div>
+                    <p class="highlight-card__desc">Consultas sobre proyectos digitales, charlas, investigación o reserva de horas para estudiantes.</p>
+                    <span class="highlight-card__link">Escribir mensaje →</span>
+                </a>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
-        <p class="footer__copyright">© 2011-2024</p>
+        <div class="footer__container">
+            <p class="footer__copyright">© 2011–2026 Nicolás Troncoso López</p>
+            <ul class="footer__links">
+                <li><a href="index.html" class="footer__link">Inicio</a></li>
+                <li><a href="acerca.html" class="footer__link">Acerca</a></li>
+                <li><a href="trabajo.html" class="footer__link">Trabajo</a></li>
+                <li><a href="contacto.html" class="footer__link">Contacto</a></li>
+            </ul>
+        </div>
     </footer>
-    
+
     <script src="js/menu.js"></script>
     <script src="js/hero.js"></script>
 </body>

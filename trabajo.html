@@ -3,87 +3,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trabajos seleccionados y asignaturas de programación creativa, visualización de datos, physical computing y tecnologías interactivas.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>Trabajos | Nicolás Troncoso López</title>
 </head>
 <body>
-    <div class="header__container">
-        <header class="header">
-            <h1 class="header__title">Trabajos </h1>
-            <button class="header__menu-toggle" aria-controls="main-menu" aria-expanded="false">
-                <span class="header__menu-line"></span>
-                <span class="header__menu-line"></span>
-                <span class="header__menu-line"></span>
-            </button>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+    <header class="site-header">
+        <div class="header__container">
+            <div class="header">
+                <a href="index.html" class="header__brand">Nicolás Troncoso López</a>
+                <button class="header__menu-toggle" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                </button>
+            </div>
+            <nav id="main-menu" class="menu" aria-label="Navegación principal">
+                <ul class="menu__list">
+                    <li class="menu__item"><a href="index.html" class="menu__link">inicio</a></li>
+                    <li class="menu__item"><a href="acerca.html" class="menu__link">acerca</a></li>
+                    <li class="menu__item"><a href="trabajo.html" class="menu__link menu__link--active" aria-current="page">trabajo</a></li>
+                    <li class="menu__item"><a href="contacto.html" class="menu__link">contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-container">
+        <header class="page-header">
+            <p class="page-header__eyebrow">Portafolio</p>
+            <h1>Trabajo y Docencia</h1>
+            <p class="paragraph__lora page-header__lead">
+                Selección de proyectos en software generativo y visualización de datos, junto con el archivo visual de asignaturas de programación creativa y diseño interactivo.
+            </p>
+            <div class="work-filters" role="group" aria-label="Filtrar por categoría">
+                <button type="button" class="work-filter work-filter--active" data-filter="all" aria-pressed="true">Todos</button>
+                <button type="button" class="work-filter" data-filter="proyectos" aria-pressed="false">Proyectos</button>
+                <button type="button" class="work-filter" data-filter="docencia" aria-pressed="false">Docencia</button>
+            </div>
         </header>
-        <nav id="main-menu" class="menu">
-            <ul class="menu__list">
-                <li class="menu__item"><a href="index.html" class="menu__link">inicio</a></li>
-                <li class="menu__item"><a href="acerca.html" class="menu__link">acerca</a></li>
-                <li class="menu__item"><a href="trabajo.html" class="menu__link menu__link--active">trabajo</a></li>
-                <li class="menu__item"><a href="contacto.html" class="menu__link">contacto</a></li>
-            </ul>
-        </nav>
-    </div>
-    <main>
+
         <div class="work">
+            <aside class="work__toc">
+                <p class="work__toc-title">Contenido</p>
+                <nav aria-label="Tabla de contenido">
+                    <ul>
+                        <li><a href="#proyecto-ontogenia" data-toc-category="proyectos">Ontogenia (MIM)</a></li>
+                        <li><a href="#proyecto-colourdar" data-toc-category="proyectos">Colourdar</a></li>
+                        <li><a href="#proyecto-actual" data-toc-category="proyectos">Archivo Actual</a></li>
+                        <li><a href="#trabajo-1" data-toc-category="docencia">Intro. Programación</a></li>
+                        <li><a href="#trabajo-2" data-toc-category="docencia">Programación Creativa</a></li>
+                        <li><a href="#trabajo-3" data-toc-category="docencia">Rep. Información</a></li>
+                        <li><a href="#trabajo-4" data-toc-category="docencia">Physical Computing</a></li>
+                        <li><a href="#trabajo-5" data-toc-category="docencia">Tecnologías Interactivas</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
             <section class="work-content">
-                <article id="trabajo-1">
-                    <h2>Introducción a la programación creativa</h2>
-                    <p>El estudiante aprende los fundamentos y conocimientos básicos de la programación para ejecutar ejercicios simples comprendiendo la lógica del lenguaje de códigos. El alumno entiende el rol que juega la computación en la resolución de problemas y aprecia el uso de los principios fundamentales del diseño modular y abstracto en variados contextos.
-                    Se dicta en el ciclo de Bachillerato, pertenece a la línea Representación y Medios y aporta en el desarrollo de las competencias: Eficiencia, Observación y conceptualización, y Dominio de herramientas tecnológicas y procesos de producción.</p>
-                    <img src="img/trabajo/intro_programacion_0.png" alt="intro programacion ejercicios">
-                    <img src="img/trabajo/intro_programacion_1.png" alt="intro programacion ejercicios">
-                    <img src="img/trabajo/intro_programacion_2.png" alt="intro programacion ejercicios">
-                    <!-- <img src="img/trabajo/intro_programacion_3.png" alt="intro programacion ejercicios">
-                    <img src="img/trabajo/intro_programacion_4.png" alt="intro programacion ejercicios">
-                    <img src="img/trabajo/intro_programacion_5.png" alt="intro programacion ejercicios">
-                    <img src="img/trabajo/intro_programacion_6.png" alt="intro programacion ejercicios">
-                    <img src="img/trabajo/intro_programacion_7.png" alt="intro programacion ejercicios">
-                    <img src="img/trabajo/intro_programacion_8.png" alt="intro programacion ejercicios"> -->
-                </article>
-                <article id="trabajo-2">
-                    <h2>Programación Creativa</h2>
-                    <p>La asignatura dicta contenidos para el aprendizaje de lógicas computacionales en lenguajes de programación para la realización, por medio de un trabajo práctico de manera individual, de resultados gráficos de alta complejidad en formato digital; y la resolución de problemas por medio de la identificación y caracterización de cada parte dentro de un total. <br>A través del trabajo personal y discusión grupal, el estudiante desarrolla procesos creativos y de documentación hacia el análisis crítico de un entorno contemporáneo cambiante en torno a la innovación tecnológica.
-                    </p>
-                    <div id="creative-code">
-                        <img src="img/trabajo/creative_code_00.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_01.png" alt="programacion creativa ejercicios">
-                        <!-- <img src="img/trabajo/creative_code_02.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_03.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_04.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_05.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_06.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_07.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_08.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_09.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_10.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_11.png" alt="programacion creativa ejercicios">
-                        <img src="img/trabajo/creative_code_12.png" alt="programacion creativa ejercicios"> -->
+                <h2 class="work-group-title" data-group="proyectos">Proyectos seleccionados</h2>
+
+                <article id="proyecto-ontogenia" class="work-item" data-category="proyectos">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Museo Interactivo Mirador (MIM) · Software generativo</p>
+                        <h3>Archivo Ontogenia — Neurozona</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Algoritmos generativos</span>
+                            <span class="work-item__tag">Agentes autónomos</span>
+                            <span class="work-item__tag">Visualización científica</span>
+                        </div>
+                    </div>
+                    <div class="work-item__featured">
+                        <div class="work-item__featured-media">
+                            <button type="button" class="work__thumb" style="aspect-ratio: auto; width: 100%;" data-lightbox-src="img/home/home_2xxl_ontogenia.png" data-lightbox-caption="Archivo Ontogenia — Etapas del crecimiento cerebral diseñadas con algoritmos generativos">
+                                <img src="img/home/home_lg_ontogenia.png" alt="Visualización generativa Ontogenia de crecimiento cerebral">
+                            </button>
+                        </div>
+                        <p class="paragraph__lora">
+                            Visualizaciones de crecimiento cerebral a gran escala desarrolladas para la sala Neurozona del Museo Interactivo Mirador. Incluye software generativo dedicado a adquirir, modificar y modelar datos para representar procesos biológicos mediante agentes autónomos.
+                        </p>
                     </div>
                 </article>
-                <article id="trabajo-3">
-                    <h2>Representación de la Información</h2>
-                    <p>La asignatura aborda la organización, estructuración y representación visual de datos, con el objetivo de transformar información compleja en sistemas gráficos comprensibles y funcionales. <br>El estudiante aplicará principios de jerarquía, legibilidad y visualización de información mediante herramientas digitales contemporáneas, desarrollando propuestas que integren claridad comunicacional y estética visual. <br>A través de ejercicios prácticos, se busca que el alumno adquiera una visión crítica sobre la relación entre datos, contexto y significado, comprendiendo el papel del diseño de información como mediador entre tecnología y conocimiento.</p>
+
+                <article id="proyecto-colourdar" class="work-item" data-category="proyectos">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Visualización de datos · Archivo histórico</p>
+                        <h3>Archivo Colourdar</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Visualización de datos</span>
+                            <span class="work-item__tag">Diseño de información</span>
+                            <span class="work-item__tag">Series temporales</span>
+                        </div>
+                    </div>
+                    <div class="work-item__featured">
+                        <div class="work-item__featured-media">
+                            <button type="button" class="work__thumb" style="aspect-ratio: auto; width: 100%;" data-lightbox-src="img/home/home_2xxl_colourdar.png" data-lightbox-caption="Archivo Colourdar — Temperaturas históricas de ciudades entre 2002 y 2011">
+                                <img src="img/home/home_lg_colourdar.png" alt="Visualización radial de datos Colourdar">
+                            </button>
+                        </div>
+                        <p class="paragraph__lora">
+                            Sistema visual para la representación comparativa de temperaturas históricas de ciudades entre 2002 y 2011, traduciendo registros climáticos en patrones cromáticos y radiales de lectura inmediata.
+                        </p>
+                    </div>
                 </article>
-                <article id="trabajo-4">
-                    <h2>Physical Computing</h2>
-                    <p>La asignatura explora la relación entre el mundo físico y el digital mediante la utilización de sensores, actuadores y micro controladores. <br>El estudiante aprenderá a diseñar e implementar sistemas interactivos que respondan a estímulos del entorno, combinando electrónica básica, programación y diseño de experiencias tangibles. <br>El objetivo es fomentar una comprensión práctica de la computación como medio creativo, promoviendo la experimentación y la integración entre arte, tecnología y comportamiento humano.</p>
+
+                <article id="proyecto-actual" class="work-item" data-category="proyectos">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Software &amp; Docencia · Exploración continua</p>
+                        <h3>Archivo Actual</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Código creativo</span>
+                            <span class="work-item__tag">Sistemas visuales</span>
+                            <span class="work-item__tag">Experimentación</span>
+                        </div>
+                    </div>
+                    <div class="work-item__featured">
+                        <div class="work-item__featured-media">
+                            <button type="button" class="work__thumb" style="aspect-ratio: auto; width: 100%;" data-lightbox-src="img/home/home_2xxl.png" data-lightbox-caption="Archivo Actual — Archivos de imagen y video relacionados a la práctica de escribir código">
+                                <img src="img/home/home_lg.png" alt="Composición gráfica de Archivo Actual">
+                            </button>
+                        </div>
+                        <p class="paragraph__lora">
+                            Recopilación de estudios gráficos, prototipos de software y experimentos visuales derivados de la práctica cotidiana de escribir código como medio de diseño y enseñanza.
+                        </p>
+                    </div>
                 </article>
-                <article id="trabajo-5">
-                    <h2>Tecnologías Interactivas</h2>
-                    <p>La asignatura propone el estudio y aplicación de tecnologías que posibilitan la interacción entre usuarios, sistemas y entornos digitales. <br>A través de proyectos interdisciplinarios, se abordarán conceptos de diseño de experiencia, interfaces reactivas y procesamiento en tiempo real, con énfasis en la experimentación y la integración de hardware y software. <br>El estudiante desarrollará competencias para concebir experiencias interactivas significativas que articulen tecnología, arte y comunicación.</p>
+
+                <h2 class="work-group-title" data-group="docencia">Docencia y Programación Creativa</h2>
+
+                <article id="trabajo-1" class="work-item" data-category="docencia">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Docencia · Bachillerato — Representación y Medios</p>
+                        <h3>Introducción a la programación creativa</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Fundamentos de código</span>
+                            <span class="work-item__tag">Diseño modular</span>
+                            <span class="work-item__tag">Processing / P5.js</span>
+                        </div>
+                    </div>
+                    <p class="paragraph__lora">
+                        El estudiante aprende los fundamentos y conocimientos básicos de la programación para ejecutar ejercicios simples comprendiendo la lógica del lenguaje de códigos. Entiende el rol de la computación en la resolución de problemas y aplica principios de diseño modular y abstracto, aportando a las competencias de eficiencia, observación, conceptualización y dominio de herramientas tecnológicas.
+                    </p>
+                    <div class="work__gallery" aria-label="Galería de Introducción a la programación creativa">
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_0.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 01">
+                            <img src="img/trabajo/intro_programacion_0.png" alt="Ejercicio 1 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_1.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 02">
+                            <img src="img/trabajo/intro_programacion_1.png" alt="Ejercicio 2 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_2.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 03">
+                            <img src="img/trabajo/intro_programacion_2.png" alt="Ejercicio 3 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_3.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 04">
+                            <img src="img/trabajo/intro_programacion_3.png" alt="Ejercicio 4 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_4.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 05">
+                            <img src="img/trabajo/intro_programacion_4.png" alt="Ejercicio 5 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_5.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 06">
+                            <img src="img/trabajo/intro_programacion_5.png" alt="Ejercicio 6 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_6.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 07">
+                            <img src="img/trabajo/intro_programacion_6.png" alt="Ejercicio 7 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_7.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 08">
+                            <img src="img/trabajo/intro_programacion_7.png" alt="Ejercicio 8 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/intro_programacion_8.png" data-lightbox-caption="Introducción a la programación creativa — Ejercicio 09">
+                            <img src="img/trabajo/intro_programacion_8.png" alt="Ejercicio 9 de introducción a la programación creativa" loading="lazy">
+                        </button>
+                    </div>
+                </article>
+
+                <article id="trabajo-2" class="work-item" data-category="docencia">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Docencia · Pregrado</p>
+                        <h3>Programación Creativa</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Sistemas generativos</span>
+                            <span class="work-item__tag">Gráfica algorítmica</span>
+                            <span class="work-item__tag">Documentación</span>
+                        </div>
+                    </div>
+                    <p class="paragraph__lora">
+                        La asignatura dicta contenidos para el aprendizaje de lógicas computacionales en lenguajes de programación orientados a resultados gráficos de alta complejidad en formato digital, descomponiendo sistemas en partes analizables. A través del trabajo personal y discusión grupal, el estudiante desarrolla procesos creativos y de documentación frente a la innovación tecnológica contemporánea.
+                    </p>
+                    <div id="creative-code" class="work__gallery" aria-label="Galería de Programación Creativa">
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_00.png" data-lightbox-caption="Programación Creativa — Obra 01">
+                            <img src="img/trabajo/creative_code_00.png" alt="Ejercicio 1 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_01.png" data-lightbox-caption="Programación Creativa — Obra 02">
+                            <img src="img/trabajo/creative_code_01.png" alt="Ejercicio 2 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_02.png" data-lightbox-caption="Programación Creativa — Obra 03">
+                            <img src="img/trabajo/creative_code_02.png" alt="Ejercicio 3 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_03.png" data-lightbox-caption="Programación Creativa — Obra 04">
+                            <img src="img/trabajo/creative_code_03.png" alt="Ejercicio 4 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_04.png" data-lightbox-caption="Programación Creativa — Obra 05">
+                            <img src="img/trabajo/creative_code_04.png" alt="Ejercicio 5 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_05.png" data-lightbox-caption="Programación Creativa — Obra 06">
+                            <img src="img/trabajo/creative_code_05.png" alt="Ejercicio 6 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_06.png" data-lightbox-caption="Programación Creativa — Obra 07">
+                            <img src="img/trabajo/creative_code_06.png" alt="Ejercicio 7 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_07.png" data-lightbox-caption="Programación Creativa — Obra 08">
+                            <img src="img/trabajo/creative_code_07.png" alt="Ejercicio 8 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_08.png" data-lightbox-caption="Programación Creativa — Obra 09">
+                            <img src="img/trabajo/creative_code_08.png" alt="Ejercicio 9 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_09.png" data-lightbox-caption="Programación Creativa — Obra 10">
+                            <img src="img/trabajo/creative_code_09.png" alt="Ejercicio 10 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_10.png" data-lightbox-caption="Programación Creativa — Obra 11">
+                            <img src="img/trabajo/creative_code_10.png" alt="Ejercicio 11 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_11.png" data-lightbox-caption="Programación Creativa — Obra 12">
+                            <img src="img/trabajo/creative_code_11.png" alt="Ejercicio 12 de Programación Creativa" loading="lazy">
+                        </button>
+                        <button type="button" class="work__thumb" data-lightbox-src="img/trabajo/creative_code_12.png" data-lightbox-caption="Programación Creativa — Obra 13">
+                            <img src="img/trabajo/creative_code_12.png" alt="Ejercicio 13 de Programación Creativa" loading="lazy">
+                        </button>
+                    </div>
+                </article>
+
+                <article id="trabajo-3" class="work-item" data-category="docencia">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Docencia · Pregrado y Posgrado</p>
+                        <h3>Representación de la Información</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Jerarquía visual</span>
+                            <span class="work-item__tag">Visualización de datos</span>
+                            <span class="work-item__tag">Legibilidad</span>
+                        </div>
+                    </div>
+                    <p class="paragraph__lora">
+                        La asignatura aborda la organización, estructuración y representación visual de datos para transformar información compleja en sistemas gráficos comprensibles y funcionales. El estudiante aplica principios de jerarquía, legibilidad y visualización mediante herramientas digitales contemporáneas, desarrollando una visión crítica sobre la relación entre datos, contexto y significado.
+                    </p>
+                </article>
+
+                <article id="trabajo-4" class="work-item" data-category="docencia">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Docencia · Interacción tangible</p>
+                        <h3>Physical Computing</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Sensores y actuadores</span>
+                            <span class="work-item__tag">Microcontroladores</span>
+                            <span class="work-item__tag">Prototipado físico</span>
+                        </div>
+                    </div>
+                    <p class="paragraph__lora">
+                        Explora la relación entre el mundo físico y el digital mediante sensores, actuadores y microcontroladores. El estudiante diseña e implementa sistemas interactivos que responden a estímulos del entorno, combinando electrónica básica, programación y diseño de experiencias tangibles.
+                    </p>
+                </article>
+
+                <article id="trabajo-5" class="work-item" data-category="docencia">
+                    <div class="work-item__header">
+                        <p class="work-item__meta">Docencia · Experiencia y sistemas reactivos</p>
+                        <h3>Tecnologías Interactivas</h3>
+                        <div class="work-item__tags">
+                            <span class="work-item__tag">Interfaces reactivas</span>
+                            <span class="work-item__tag">Tiempo real</span>
+                            <span class="work-item__tag">Hardware y software</span>
+                        </div>
+                    </div>
+                    <p class="paragraph__lora">
+                        Propone el estudio y aplicación de tecnologías que posibilitan la interacción entre usuarios, sistemas y entornos digitales. A través de proyectos interdisciplinarios se abordan diseño de experiencia, interfaces reactivas y procesamiento en tiempo real, integrando hardware, software y comunicación.
+                    </p>
                 </article>
             </section>
         </div>
     </main>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+        <div class="lightbox__header">
+            <p id="lightbox-caption" class="lightbox__caption"></p>
+            <button type="button" class="lightbox__btn" id="lightbox-close" aria-label="Cerrar visor">Cerrar ✕</button>
+        </div>
+        <div class="lightbox__stage">
+            <img id="lightbox-img" class="lightbox__img" src="" alt="">
+        </div>
+        <div class="lightbox__controls">
+            <button type="button" class="lightbox__btn" id="lightbox-prev" aria-label="Imagen anterior">← Anterior</button>
+            <button type="button" class="lightbox__btn" id="lightbox-next" aria-label="Imagen siguiente">Siguiente →</button>
+        </div>
+    </div>
+
     <footer class="footer">
-        <p class="footer__copyright">© 2011-2024</p>
+        <div class="footer__container">
+            <p class="footer__copyright">© 2011–2026 Nicolás Troncoso López</p>
+            <ul class="footer__links">
+                <li><a href="index.html" class="footer__link">Inicio</a></li>
+                <li><a href="acerca.html" class="footer__link">Acerca</a></li>
+                <li><a href="trabajo.html" class="footer__link">Trabajo</a></li>
+                <li><a href="contacto.html" class="footer__link">Contacto</a></li>
+            </ul>
+        </div>
     </footer>
-    <!-- <script src="script.js"></script> -->
+
     <script src="js/menu.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

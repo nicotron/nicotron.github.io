@@ -1,26 +1,55 @@
-// /js/hamburger-menu.js
+// /js/menu.js
+// Control accesible del menú móvil y sincronización con breakpoints desktop
 
-// Escucha el evento 'DOMContentLoaded' para asegurar que el script se ejecute
-// solo cuando todo el HTML ha sido cargado.
 document.addEventListener("DOMContentLoaded", () => {
-    // Selecciona el botón del menú de hamburguesa y el menú principal.
     const menuToggle = document.querySelector(".header__menu-toggle");
     const mainMenu = document.getElementById("main-menu");
-    // Selecciona todos los enlaces dentro del menú principal.
     const menuLinks = document.querySelectorAll(".menu__link");
 
-    // Función que alterna el estado del menú (abierto/cerrado).
-    const toggleMenu = () => {
-    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", !isExpanded);
-    // Toggle BEM modifier classes
-    menuToggle.classList.toggle("header__menu-toggle--is-active");
-    mainMenu.classList.toggle("menu--is-active");
+    if (!menuToggle || !mainMenu) return;
+
+    const desktopMedia = window.matchMedia("(min-width: 62rem)");
+
+    const setMenuState = (open) => {
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute(
+            "aria-label",
+            open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+        );
+        menuToggle.classList.toggle("header__menu-toggle--is-active", open);
+        mainMenu.classList.toggle("menu--is-active", open);
+        document.body.classList.toggle("menu-open", open);
     };
 
-    // Agrega el evento de clic al botón del menú para abrir/cerrar.
-    menuToggle.addEventListener("click", toggleMenu);
+    menuToggle.addEventListener("click", () => {
+        const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+        setMenuState(!isExpanded);
+    });
 
-    // Agrega el evento de clic a cada enlace del menú para cerrar el menú al navegar.
-    menuLinks.forEach((link) => link.addEventListener("click", toggleMenu));
+    menuLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            if (mainMenu.classList.contains("menu--is-active")) {
+                setMenuState(false);
+            }
+        });
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mainMenu.classList.contains("menu--is-active")) {
+            setMenuState(false);
+            menuToggle.focus();
+        }
+    });
+
+    const handleDesktopChange = (event) => {
+        if (event.matches && mainMenu.classList.contains("menu--is-active")) {
+            setMenuState(false);
+        }
+    };
+
+    if (desktopMedia.addEventListener) {
+        desktopMedia.addEventListener("change", handleDesktopChange);
+    } else if (desktopMedia.addListener) {
+        desktopMedia.addListener(handleDesktopChange);
+    }
 });
